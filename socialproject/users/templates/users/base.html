@@ -2,17 +2,35 @@
 <html>
 <head>
     <title>Base Template</title>
+    <link rel="stylesheet" href="{% static 'users/styles.css' %}">
 </head>
 <body>
-    {% if request.user.is_authenticated %}
-        {# Django 5+ only allows logout via POST, so this is a form, not a link #}
-        <form method="POST" action="{% url 'logout' %}" style="display: inline;">
-            {% csrf_token %}
-            <button type="submit">Logout</button>
-        </form>
-    {% else %}
-        <a href="{% url 'login' %}">Login</a>
-    {% endif %}
+    <nav class="shadow-lg">
+        <div class="px-4 mx-auto">
+            <div class="flex justify-between">
+            <!---Website logo-->
+            <div>
+                <a class="flex" href="">
+                    <img class="h-8 w-8 mr-2" src="{% static 'users/images/social.png' %}" alt="logo">
+                    <span class="font-semibold text-lg text-gray-500">Photo App</span>
+                </a>
+            </div>
+            <!---Website items-->
+            <div class="space-x-1">
+                 {% if request.user.is_authenticated %}
+                {# Django 5+ only allows logout via POST, so this is a form styled like the links #}
+                <form class="inline" method="POST" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="px-2 text-gray-500 font-semibold hover:text-gray-700" type="submit">Logout</button>
+                </form>
+                 {% else %}
+                <a class="py-4 px-2 text-gray-500 font-semibold hover:text-gray-700" href="{% url 'login' %}">Login</a>
+                {% endif %}
+                <a class="py-4 px-2 text-gray-500 font-semibold hover:text-gray-700" href="">Link 1</a>
+            </div>
+        </div>
+        </div>
+    </nav>    
     {% block body %}
     {% endblock %}
 </body>
