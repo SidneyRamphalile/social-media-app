@@ -19,8 +19,11 @@ from django.contrib import admin
 from django.urls import path, include
 from django.conf.urls.static import static
 from django.conf import settings
+from django.views.generic import RedirectView
 
 urlpatterns = [
+    # http://127.0.0.1:8000/ used to be a 404; send it to the feed.
+    path('', RedirectView.as_view(pattern_name='feed', permanent=False)),
     path('admin/', admin.site.urls),
     path('users/', include('users.urls')),
     path('posts/', include('posts.urls')),

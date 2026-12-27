@@ -1,10 +1,39 @@
-{% extends 'users/base.html' %}
-{%block body %}
-    <h2>Edit profile form</h2>
-    <form method="post" enctype="multipart/form-data">
-        {% csrf_token %}
-        {{ user_form.as_p }}
-        {{ profile_form.as_p }}
-        <input type="submit" value="Save changes">
-    </form>
+{% extends 'users/auth_card.html' %}
+{% block title %}Edit profile · Photo App{% endblock %}
+{% block card_width %}max-w-lg{% endblock %}
+{% block card_title %}Edit User Profile{% endblock %}
+{% block card_subtitle %}<p>This is how other people see you on Photo App.</p>{% endblock %}
+{% block card_body %}
+<form class="space-y-6" method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+
+    <div class="flex items-center gap-5">
+        {% if user.profile.photo %}
+        <img id="avatar-preview" src="{{ user.profile.photo.url }}" alt="Your profile photo" class="h-20 w-20 flex-shrink-0 rounded-full bg-gray-100 object-cover ring-1 ring-black ring-opacity-5">
+        {% else %}
+        <img id="avatar-preview" alt="Your new profile photo" class="hidden h-20 w-20 flex-shrink-0 rounded-full bg-gray-100 object-cover ring-1 ring-black ring-opacity-5">
+        <span data-placeholder-for="avatar-preview">
+            {% include 'users/partials/avatar.html' with person=user size='h-20 w-20 text-2xl' %}
+        </span>
+        {% endif %}
+        <div class="file-trigger">
+            {{ profile_form.photo }}
+            <label for="{{ profile_form.photo.id_for_label }}" class="btn-secondary cursor-pointer">Change photo</label>
+            <p class="mt-2 text-xs text-gray-500">A square image works best.</p>
+            {% for error in profile_form.photo.errors %}<p class="mt-1.5 text-sm text-red-600">{{ error }}</p>{% endfor %}
+        </div>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+        {% include 'users/partials/field.html' with field=user_form.first_name label='First name' %}
+        {% include 'users/partials/field.html' with field=user_form.last_name label='Last name' %}
+    </div>
+    {% include 'users/partials/field.html' with field=user_form.email label='Email' %}
+
+    <div class="flex flex-col-reverse gap-3 border-t border-gray-100 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <a class="text-sm font-semibold text-indigo-600 hover:text-indigo-500" href="{% url 'password_change' %}">Change password</a>
+        <button type="submit" class="btn-primary">Save changes</button>
+    </div>
+</form>
 {% endblock %}
+{% block card_footer %}<a class="font-semibold text-indigo-600 hover:text-indigo-500" href="{% url 'index' %}">&larr; Back to my posts</a>{% endblock %}

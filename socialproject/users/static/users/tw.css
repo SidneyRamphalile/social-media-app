@@ -1,3 +1,78 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-500 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200 disabled:opacity-60;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 shadow-sm ring-1 ring-gray-300 transition hover:bg-gray-50 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-200;
+  }
+
+  /* Form fields: Django renders the inputs without classes, so style them through the wrapper. */
+  .field input:not([type='checkbox']):not([type='file']):not([type='hidden']),
+  .field textarea,
+  .field select {
+    @apply block w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2.5 text-sm text-gray-900 placeholder-gray-400 shadow-sm transition focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100;
+  }
+  .field textarea {
+    @apply resize-y;
+  }
+  /* Django 5+ marks fields that failed validation with aria-invalid="true". */
+  .field [aria-invalid='true'] {
+    @apply border-red-400 focus:border-red-500 focus:ring-red-100;
+  }
+
+  /* A file input hidden behind a nicer-looking <label> (profile photo, post image).
+     It stays keyboard-focusable, and the label shows the focus ring. */
+  .file-trigger input[type='file'] {
+    @apply sr-only;
+  }
+  .file-trigger input[type='file']:focus-visible + label {
+    @apply ring-4 ring-indigo-200;
+  }
+  /* Password validator help text arrives as a <ul>. */
+  .field ul {
+    @apply mt-1.5 list-disc space-y-0.5 pl-5 text-xs text-gray-500;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply inline-flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-600 transition hover:bg-gray-100 hover:text-gray-900;
+  }
+  .nav-link-active {
+    @apply bg-indigo-50 text-indigo-700 hover:bg-indigo-50 hover:text-indigo-700;
+  }
+
+  /* Post action icons (like, comment, share) */
+  .icon-btn {
+    @apply -m-2 inline-flex cursor-pointer rounded-full p-2 text-gray-700 transition hover:text-gray-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-300;
+  }
+}
+
+/* Tailwind 2 has no aspect-ratio or scroll-margin utilities (they arrived in v3). */
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+/* Links like /posts/feed/#post-3 land below the sticky header instead of under it. */
+.scroll-anchor {
+  scroll-margin-top: 5rem;
+}
+
+/* The heart "pops" when a like is added. */
+@keyframes pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+.animate-pop {
+  animation: pop 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pop {
+    animation: none;
+  }
+}

@@ -1,6 +1,6 @@
-{% extends 'users/base.html' %}
-
-{% block body %}
-    <h1>Registration successful!</h1>
-    <p>Welcome, {{ new_user.username }}!</p>
-{% endblock %}
+{% extends 'users/auth_card.html' %}
+{% block title %}Welcome · Photo App{% endblock %}
+{% block card_icon %}<div class="inline-flex h-12 w-12 items-center justify-center rounded-full bg-green-100 text-green-600"><svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg></div>{% endblock %}
+{% block card_title %}Welcome, {{ new_user.first_name|default:new_user.username }}!{% endblock %}
+{% block card_subtitle %}<p>Your account is ready. Log in to start sharing photos.</p>{% endblock %}
+{% block card_body %}<a class="btn-primary w-full" href="{% url 'login' %}">Log in</a>{% endblock %}

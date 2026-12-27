@@ -1,44 +1,19 @@
-{% extends 'users/base.html' %}
-{% block body %}
-<h1 class="text-2xl m-10">🧑 Register User</h1>
-
-<div class="container py-5">
-    <form class="bg-white shadow-md m-10 w-2/5 rounded px-8 pt-6 pb-8 mb-4" method="POST">
-        {% csrf_token %}
-        <div class="mb-2">
-            <label class="block text-gray-700 text-sm font-bold mb-2">Email</label>
-            <div class="shadow text-gray-700 appearance-none border rounded py-2 px-3 mr-10">
-            {{ user_form.email }}
-            </div>
-        </div>
-        <div class="mb-2">
-            <label class="block text-gray-700 text-sm font-bold mb-2">Username</label>
-            <div class="shadow text-gray-700 appearance-none border rounded py-2 px-3 mr-10">
-            {{ user_form.username }}
-            </div>
-        </div>
-        <div class="mb-2">
-            <label class="block text-gray-700 text-sm font-bold mb-2">Firstname</label>
-            <div class="shadow text-gray-700 appearance-none border rounded py-2 px-3 mr-10">
-            {{ user_form.first_name }}
-            </div>
-        </div>
-        <div class="mb-2">
-            <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
-            <div class="shadow text-gray-700 appearance-none border rounded py-2 px-3 mr-10">
-            {{ user_form.password }}
-            </div>
-        </div>
-        <div class="mb-2">
-            <label class="block text-gray-700 text-sm font-bold mb-2">Confirm Password</label>
-            <div class="shadow text-gray-700 appearance-none border rounded py-2 px-3 mr-10">
-            {{ user_form.password2 }}
-            </div>
-        </div>
-        <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold my-2 py-2 px-5 rounded">Register</button>
-    </form>
-</div>
-
-
-<p class="px-10 py-10"><a class="text-indigo-500" href="{% url 'password_reset' %}">Forgot Password? Click here to reset.</a></p>
+{% extends 'users/auth_card.html' %}
+{% block title %}Sign up · Photo App{% endblock %}
+{% block card_title %}Create your account{% endblock %}
+{% block card_subtitle %}<p>Share your photos and see what your friends are posting.</p>{% endblock %}
+{% block card_body %}
+<form class="space-y-5" method="POST">
+    {% csrf_token %}
+    {% include 'users/partials/form_errors.html' %}
+    {% include 'users/partials/field.html' with field=user_form.email label='Email' %}
+    <div class="grid gap-5 sm:grid-cols-2">
+        {% include 'users/partials/field.html' with field=user_form.username %}
+        {% include 'users/partials/field.html' with field=user_form.first_name label='First name' %}
+    </div>
+    {% include 'users/partials/field.html' with field=user_form.password %}
+    {% include 'users/partials/field.html' with field=user_form.password2 %}
+    <button type="submit" class="btn-primary w-full">Create account</button>
+</form>
 {% endblock %}
+{% block card_footer %}Already have an account? <a class="font-semibold text-indigo-600 hover:text-indigo-500" href="{% url 'login' %}">Log in</a>{% endblock %}

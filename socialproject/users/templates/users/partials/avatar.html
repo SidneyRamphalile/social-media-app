@@ -1,0 +1,10 @@
+{% comment %}
+A user's round profile photo, or their initial when they haven't uploaded one
+(photo.url raises an error when there is no photo, which used to crash the page).
+Usage: {% include 'users/partials/avatar.html' with person=some_user size='h-10 w-10 text-sm' %}
+{% endcomment %}
+{% if person.profile.photo %}
+<img src="{{ person.profile.photo.url }}" alt="" class="{{ size|default:'h-10 w-10 text-sm' }} flex-shrink-0 rounded-full bg-gray-100 object-cover ring-1 ring-black ring-opacity-5">
+{% else %}
+<span class="{{ size|default:'h-10 w-10 text-sm' }} inline-flex flex-shrink-0 select-none items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-pink-500 font-semibold text-white" aria-hidden="true">{{ person.first_name|default:person.username|first|upper }}</span>
+{% endif %}

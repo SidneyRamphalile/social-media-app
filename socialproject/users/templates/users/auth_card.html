@@ -1,0 +1,24 @@
+{% extends 'users/base.html' %}
+{% load static %}
+{% comment %}
+Shared layout for the small centred pages (login, register, password pages, edit profile).
+Child templates fill in card_title, card_subtitle, card_body and optionally card_icon,
+card_footer and card_width.
+{% endcomment %}
+{% block body %}
+<main class="flex justify-center px-4 py-12 sm:py-16">
+    <div class="w-full {% block card_width %}max-w-md{% endblock %}">
+        <div class="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-gray-200 sm:p-10">
+            <div class="mb-6">
+                {% block card_icon %}<img class="h-12 w-12" src="{% static 'users/images/social.png' %}" alt="">{% endblock %}
+            </div>
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">{% block card_title %}{% endblock %}</h1>
+            <div class="mt-2 space-y-2 text-sm text-gray-500">{% block card_subtitle %}{% endblock %}</div>
+            <div class="mt-8">
+                {% block card_body %}{% endblock %}
+            </div>
+        </div>
+        <p class="mt-6 text-center text-sm text-gray-600">{% block card_footer %}{% endblock %}</p>
+    </div>
+</main>
+{% endblock %}

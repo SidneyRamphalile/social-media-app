@@ -1,1 +1,5 @@
-<h1>You have been logged out</h1>
+{% extends 'users/auth_card.html' %}
+{% block title %}Logged out · Photo App{% endblock %}
+{% block card_title %}You have been logged out{% endblock %}
+{% block card_subtitle %}<p>Thanks for stopping by. See you soon!</p>{% endblock %}
+{% block card_body %}<a class="btn-primary w-full" href="{% url 'login' %}">Log in again</a>{% endblock %}

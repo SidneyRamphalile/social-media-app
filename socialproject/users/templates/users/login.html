@@ -1,26 +1,20 @@
-{% extends 'users/base.html' %}
-{% block body %}
-<h1 class="text-2xl m-10">🧑 Login User</h1>
-
-<div class="container py-5">
-    <form class="bg-white shadow-md m-10 w-2/5 rounded px-8 pt-6 pb-8 mb-4" method="POST">
-        {% csrf_token %}
-        <div class="mb-2">
-            <label class="block text-gray-700 text-sm font-bold mb-2">Username</label>
-            <div class="shadow text-gray-700 appearance-none border rounded py-2 px-3 mr-10">
-            {{ form.username }}
-            </div>
+{% extends 'users/auth_card.html' %}
+{% block title %}Log in · Photo App{% endblock %}
+{% block card_title %}Welcome back{% endblock %}
+{% block card_subtitle %}<p>Log in to see what everyone is sharing.</p>{% endblock %}
+{% block card_body %}
+<form class="space-y-5" method="POST">
+    {% csrf_token %}
+    {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+    {% include 'users/partials/form_errors.html' %}
+    {% include 'users/partials/field.html' with field=form.username %}
+    <div>
+        {% include 'users/partials/field.html' with field=form.password %}
+        <div class="mt-2 text-right">
+            <a class="text-sm font-semibold text-indigo-600 hover:text-indigo-500" href="{% url 'password_reset' %}">Forgot password?</a>
         </div>
-        <div class="mb-2">
-            <label class="block text-gray-700 text-sm font-bold mb-2">Password</label>
-            <div class="shadow text-gray-700 appearance-none border rounded py-2 px-3 mr-10">
-            {{ form.password }}
-            </div>
-        </div>
-        <button type="submit" class="bg-green-500 hover:bg-green-700 text-white font-bold my-2 py-2 px-5 rounded">Login</button>
-    </form>
-</div>
-
-
-<p class="px-10 py-10"><a class="text-indigo-500" href="{% url 'password_reset' %}">Forgot Password? Click here to reset.</a></p>
+    </div>
+    <button type="submit" class="btn-primary w-full">Log in</button>
+</form>
 {% endblock %}
+{% block card_footer %}New here? <a class="font-semibold text-indigo-600 hover:text-indigo-500" href="{% url 'register' %}">Create an account</a>{% endblock %}
